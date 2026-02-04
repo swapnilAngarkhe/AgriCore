@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-size: 14px;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-ai-dark text-slate-600 font-sans selection:bg-ai-primary selection:text-white overflow-x-hidden;
+        background-image: theme('backgroundImage.grid-pattern');
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    /* TRUE BLACK-BASED DARK MODE */
+    .dark body {
+        @apply bg-black text-gray-200;
+        background-image: none;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+        @apply bg-black hover:bg-gray-800;
+    }
+
+    /* Global text and heading adjustments - TRUE BLACK THEME */
+    .dark h1,
+    .dark h2,
+    .dark h3,
+    .dark h4,
+    .dark h5,
+    .dark h6 {
+        @apply text-gray-100;
+    }
+
+    .dark p,
+    .dark span,
+    .dark div {
+        @apply text-gray-300;
+    }
+
+    .dark a {
+        @apply text-ai-primary hover:text-ai-primary/80;
+    }
+
+    /* Form elements global dark mode - TRUE BLACK */
+    .dark input,
+    .dark textarea,
+    .dark select {
+        @apply bg-black border-gray-800 text-gray-200 placeholder:text-gray-500;
+    }
+
+    .dark input:focus,
+    .dark textarea:focus,
+    .dark select:focus {
+        @apply border-ai-primary ring-ai-primary/30;
+    }
+
+    /* Table elements */
+    .dark table {
+        @apply bg-black/50;
+    }
+
+    .dark th {
+        @apply bg-gray-900 text-gray-100;
+    }
+
+    .dark td {
+        @apply bg-black/30 text-gray-300 border-gray-800;
+    }
+
+    /* Cards and containers - TRUE BLACK */
+    .dark .bg-white {
+        @apply bg-black;
+    }
+
+    .dark .border-slate-200 {
+        @apply border-gray-800;
+    }
+
+    .dark .border-slate-100 {
+        @apply border-gray-800;
+    }
+
+    .dark .text-slate-800 {
+        @apply text-gray-100;
+    }
+
+    .dark .text-slate-700 {
+        @apply text-gray-200;
+    }
+
+    .dark .text-slate-600 {
+        @apply text-gray-300;
+    }
+
+    .dark .text-slate-500 {
+        @apply text-gray-400;
+    }
+
+    .dark .text-slate-400 {
+        @apply text-gray-500;
+    }
+
+    .dark .text-slate-300 {
+        @apply text-gray-600;
+    }
+
+    .dark .bg-slate-50 {
+        @apply bg-black;
+    }
+
+    .dark .bg-slate-100 {
+        @apply bg-gray-900;
+    }
+}
+
+@layer components {
+    .ai-container {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .ai-card {
+        @apply bg-white border border-slate-200 rounded-xl p-4 transition-all duration-300 shadow-sm hover:shadow-md hover:border-ai-primary/30;
+    }
+
+    .dark .ai-card {
+        @apply bg-black border-gray-800 hover:border-ai-primary/50 shadow-gray-950/20;
+    }
+
+    .ai-btn-primary {
+        @apply bg-ai-primary text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm tracking-wide font-sans shadow-lg shadow-ai-primary/20 hover:brightness-110 hover:shadow-ai-primary/30 active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-ai-primary/50 outline-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none;
+    }
+
+    .dark .ai-btn-primary {
+        @apply shadow-ai-primary/10 hover:shadow-ai-primary/20;
+    }
+
+    .ai-btn-secondary {
+        @apply bg-white border border-slate-200 text-slate-700 font-semibold py-3 px-6 rounded-xl hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900 transition-all duration-300 flex items-center justify-center gap-2 text-sm tracking-wide font-sans active:scale-[0.98];
+    }
+
+    .dark .ai-btn-secondary {
+        @apply bg-transparent border-gray-800 text-gray-300 hover:bg-gray-900 hover:text-white hover:border-gray-700;
+    }
+
+    .ai-input {
+        @apply bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-800 outline-none focus:border-ai-primary focus:ring-1 focus:ring-ai-primary/20 transition-all duration-300 placeholder:text-slate-400 text-sm font-medium;
+    }
+
+    .dark .ai-input {
+        @apply bg-black border-gray-700 text-gray-200 placeholder:text-gray-500 focus:border-ai-primary focus:ring-ai-primary/30;
+    }
+
+    .ai-nav {
+        @apply bg-white/90 backdrop-blur-lg border-b border-slate-200 sticky top-0 z-50;
+    }
+
+    .dark .ai-nav {
+        @apply bg-black/90 border-gray-800 backdrop-blur-lg;
+    }
+
+    .neon-text {
+        @apply text-ai-primary;
+    }
+
+    .section-title {
+        @apply text-2xl font-black text-slate-800 uppercase tracking-tight mb-6 flex items-center gap-3;
+    }
+
+    .dark .section-title {
+        @apply text-gray-100;
+    }
+
+    .section-label {
+        @apply text-[10px] font-black text-ai-primary uppercase tracking-[0.2em] font-mono mb-2 block;
+    }
+
+    /* Chat Specific UI */
+    .chat-bubble-user {
+        @apply bg-ai-primary text-white rounded-xl rounded-tr-none px-4 py-2 text-sm max-w-sm ml-auto shadow-sm;
+    }
+
+    .chat-bubble-bot {
+        @apply bg-white border border-slate-200 text-slate-700 rounded-xl rounded-tl-none px-4 py-2 text-sm max-w-sm mr-auto shadow-sm;
+    }
+
+    .dark .chat-bubble-bot {
+        @apply bg-black border-gray-700 text-gray-200 shadow-gray-950/20;
+    }
+
+    /* Modal and Popup Global Styles */
+    .modal-overlay {
+        @apply bg-black/70 backdrop-blur-sm;
+    }
+
+    .modal-content {
+        @apply bg-white border border-slate-200 rounded-3xl shadow-2xl;
+    }
+
+    .dark .modal-content {
+        @apply bg-black border-gray-800 shadow-gray-950/40;
+    }
+
+    /* Dropdown and Menu Items */
+    .dropdown-menu {
+        @apply bg-white border border-slate-200 shadow-xl rounded-2xl;
+    }
+
+    .dark .dropdown-menu {
+        @apply bg-black border-gray-800 shadow-gray-950/40;
+    }
+
+    .dropdown-item {
+        @apply text-slate-700 hover:bg-slate-50 hover:text-slate-900;
+    }
+
+    .dark .dropdown-item {
+        @apply text-gray-300 hover:bg-gray-800 hover:text-gray-100;
+    }
+
+    /* Progress and Loading Indicators */
+    .progress-bar {
+        @apply bg-slate-200;
+    }
+
+    .dark .progress-bar {
+        @apply bg-black;
+    }
+
+    .progress-fill {
+        @apply bg-ai-primary;
+    }
+
+    /* Alert and Notification Messages */
+    .alert-success {
+        @apply bg-emerald-50 border-emerald-100 text-emerald-700;
+    }
+
+    .dark .alert-success {
+        @apply bg-emerald-950/30 border-emerald-900 text-emerald-300;
+    }
+
+    .alert-error {
+        @apply bg-red-50 border-red-100 text-red-700;
+    }
+
+    .dark .alert-error {
+        @apply bg-red-950/30 border-red-900 text-red-300;
+    }
+
+    .alert-warning {
+        @apply bg-amber-50 border-amber-100 text-amber-700;
+    }
+
+    .dark .alert-warning {
+        @apply bg-amber-950/30 border-amber-900 text-amber-300;
+    }
+
+    /* Code and Preformatted Text */
+    .code-block {
+        @apply bg-slate-50 border border-slate-200 text-slate-800;
+    }
+
+    .dark .code-block {
+        @apply bg-black border-gray-800 text-gray-200;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+/* Background Blobs - Light Mode Opacity */
+.blur-blob {
+    @apply absolute -z-10 blur-[100px] rounded-full opacity-30 pointer-events-none;
+}
