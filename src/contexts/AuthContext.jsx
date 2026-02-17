@@ -43,17 +43,9 @@ export const AuthProvider = ({ children }) => {
         })
     }
 
-    const signInWithPhone = (phone) => {
-        return supabase.auth.signInWithOtp({ phone })
-    }
 
-    const verifyOtp = (phone, token) => {
-        return supabase.auth.verifyOtp({
-            phone,
-            token,
-            type: 'sms'
-        })
-    }
+
+
 
     const signOut = () => {
         return supabase.auth.signOut()
@@ -63,8 +55,7 @@ export const AuthProvider = ({ children }) => {
         signUp,
         signIn,
         signInWithGoogle,
-        signInWithPhone,
-        verifyOtp,
+
         signOut,
         user,
     }

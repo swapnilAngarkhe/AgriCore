@@ -42,36 +42,32 @@ const Sidebar = ({ isOpen }) => {
     const menuSections = [
         {
             id: 'main',
-            title: 'Core System',
+            title: 'Main Menu',
             items: [
                 { path: '/', label: 'Home', icon: Home, id: 'home' },
                 { path: '/chat', label: 'AI Assistant', icon: MessageSquare, id: 'ai-assistant' },
                 { path: '/chat/history', label: 'Chat History', icon: History },
-                { path: '/schemes', label: 'Gov Schemes', icon: FileCode, id: 'schemes' }
+                { path: '/schemes', label: 'Government Schemes', icon: FileCode, id: 'schemes' }
             ]
         },
         {
             id: 'predictions',
-            title: 'AI Predictions',
+            title: 'Sugarcane Disease Prediction',
             items: [
-                { path: '/disease/rice', label: 'Rice Predictions', icon: Radar },
-                { path: '/disease/wheat', label: 'Wheat Predictions', icon: Radar },
-                { path: '/disease/corn', label: 'Corn Predictions', icon: Radar },
-                { path: '/disease/potato', label: 'Potato Predictions', icon: Radar },
-                { path: '/disease/sugarcane', label: 'Sugarcane Predictions', icon: Radar }
+                { path: '/disease/sugarcane', label: 'New Analysis', icon: Radar }
             ]
         },
         {
             id: 'farmers-community',
-            title: 'Global Network',
+            title: 'Community',
             items: [
-                { path: '/raise-problem', label: 'Raise Issue', icon: PlusCircle, id: 'raise-problem' },
-                { path: '/solve-problems', label: 'Community Feed', icon: Users, id: 'solve-problems' }
+                { path: '/raise-problem', label: 'Ask a Question', icon: PlusCircle, id: 'raise-problem' },
+                { path: '/solve-problems', label: 'Discussions', icon: Users, id: 'solve-problems' }
             ]
         },
         {
             id: 'account',
-            title: 'User Protocol',
+            title: 'Account',
             items: [
                 { path: '/profile', label: 'Profile', icon: User },
                 { path: '/settings', label: 'Settings', icon: Settings }

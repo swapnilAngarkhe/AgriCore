@@ -37,12 +37,6 @@
         @apply text-gray-100;
     }
 
-    .dark p,
-    .dark span,
-    .dark div {
-        @apply text-gray-300;
-    }
-
     .dark a {
         @apply text-ai-primary hover:text-ai-primary/80;
     }

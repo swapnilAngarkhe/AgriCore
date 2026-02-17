@@ -112,9 +112,7 @@ const Dashboard = () => {
                                 ))}
                             </div>
                         </div>
-                        <button className="bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700 text-slate-400 dark:text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-slate-100 dark:hover:bg-slate-600 hover:text-slate-600 dark:hover:text-white transition-all shadow-sm">
-                            Export Configuration
-                        </button>
+
                     </div>
                 </div>
             </div>

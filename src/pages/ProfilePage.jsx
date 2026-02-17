@@ -399,22 +399,6 @@ const ProfilePage = () => {
                                             <span className="text-sm font-black text-ai-primary uppercase italic">{user.app_metadata?.provider || 'EMAIL_PASS'}</span>
                                         </div>
                                     </div>
-
-                                    <div className="p-8 bg-slate-900 dark:bg-black rounded-[2.5rem] text-white flex flex-col md:flex-row items-center gap-8 shadow-2xl shadow-slate-200 dark:shadow-gray-950">
-                                        <div className="w-16 h-16 rounded-full bg-ai-primary/20 flex items-center justify-center text-ai-primary shrink-0 border border-ai-primary/30">
-                                            <Shield size={32} />
-                                        </div>
-                                        <div className="flex-1 space-y-2 text-center md:text-left">
-                                            <h4 className="text-lg font-black uppercase italic tracking-tight">Security Hardening</h4>
-                                            <p className="text-slate-400 text-xs font-medium leading-relaxed max-w-md">Your account is currently protected by standard encryption. Enable Two-Factor Authentication for enhanced node security.</p>
-                                        </div>
-                                        <button
-                                            onClick={() => alert('Encryption protocol active. Enabling Two-Factor Authentication... Check your notification channel.')}
-                                            className="px-8 py-4 bg-ai-primary text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:brightness-105 transition-all shrink-0"
-                                        >
-                                            Enable 2FA
-                                        </button>
-                                    </div>
                                 </div>
                             </div>
                         )}

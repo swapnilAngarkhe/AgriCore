@@ -11,7 +11,7 @@ const SchemesPage = () => {
                         Government <span className="text-ai-primary">Schemes</span>
                     </h1>
                     <p className="text-slate-500 dark:text-gray-400 text-lg max-w-3xl mx-auto">
-                        Comprehensive repository of government-backed optimization programs and structural support initiatives for high-yield agricultural operations.
+                        A collection of government schemes and help programs made to support farmers and improve crop production.
                     </p>
                 </div>
 
@@ -20,8 +20,8 @@ const SchemesPage = () => {
                 </div>
 
                 <div className="text-center pt-12 border-t border-slate-100 dark:border-gray-700">
-                    <Link 
-                        to="/" 
+                    <Link
+                        to="/"
                         className="inline-block px-8 py-4 rounded-full bg-slate-100 dark:bg-gray-800 text-slate-700 dark:text-gray-200 font-bold hover:bg-slate-200 dark:hover:bg-gray-700 transition-all duration-300 uppercase text-xs tracking-widest"
                     >
                         Back to Home

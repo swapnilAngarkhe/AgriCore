@@ -476,7 +476,7 @@ const GovernmentSchemes = ({ limit = null }) => {
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 dark:text-gray-500 h-4 w-4" />
                         <input
                             type="text"
-                            placeholder="Initialize protocol search..."
+                            placeholder=" Search..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             className="bg-slate-50 dark:bg-black border border-slate-200 dark:border-gray-600 text-slate-800 dark:text-gray-200 w-full pl-12 h-12 rounded-xl focus:border-ai-primary focus:ring-1 focus:ring-ai-primary/20 transition-all shadow-sm outline-none text-xs font-medium placeholder:text-slate-300 dark:placeholder:text-gray-500"

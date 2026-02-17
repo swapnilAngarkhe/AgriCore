@@ -63,6 +63,13 @@ const DiseasePredictor = () => {
                     severity: 'Moderate',
                     action: 'Prune lower leaves to improve airflow. Use copper-based fungicides if symptoms persist.',
                     symptoms: ['Bullseye-shaped spots', 'Yellowing of older leaves']
+                },
+                sugarcane: {
+                    disease: 'Red Rot',
+                    confidence: 99.1,
+                    severity: 'Critical',
+                    action: 'Remove affected clumps immediately. Use disease-free setts for future planting and improve field drainage.',
+                    symptoms: ['Reddish patches inside cane', 'Alcoholic smell from stalks', 'Yellowing of leaves']
                 }
             }
 

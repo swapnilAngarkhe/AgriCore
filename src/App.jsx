@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
@@ -26,17 +26,32 @@ import GovernmentSchemes from './components/GovernmentSchemes'
 const AppContent = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false)
     const { user } = useAuth()
+    const mainContentRef = useRef(null);
 
     const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen)
 
+    useEffect(() => {
+        const handleOutsideClick = (event) => {
+            if (isSidebarOpen && mainContentRef.current && mainContentRef.current.contains(event.target)) {
+                setIsSidebarOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleOutsideClick);
+
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+        };
+    }, [isSidebarOpen]);
+
     return (
         <div className="min-h-screen flex flex-col bg-white overflow-x-hidden">
-            <Navbar onToggle={toggleSidebar} />
+            <Navbar onToggle={toggleSidebar} isOpen={isSidebarOpen} />
 
             <div className="flex flex-1 relative">
                 <Sidebar isOpen={isSidebarOpen} />
 
-                <main className={`flex-1 transition-all duration-300 relative z-10 bg-white ${isSidebarOpen ? 'md:ml-64' : 'ml-0'}`}>
+                <main ref={mainContentRef} className={`flex-1 transition-all duration-300 relative z-10 bg-white ${isSidebarOpen ? 'md:ml-64' : 'ml-0'}`}>
                     <Routes>
                         {/* Public Routes */}
                         <Route path="/" element={<HomePage />} />

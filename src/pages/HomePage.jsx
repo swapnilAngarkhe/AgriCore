@@ -30,8 +30,8 @@ const HomePage = () => {
 
                         <div className="pb-20">
                             <h1 className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1] mb-0 text-white">
-                                The Most <span className="italic font-light">Powerful</span> <br />
-                                Field Analytics <br />
+                                The Most <span className=" text-white italic font-light transition-all duration-300 hover:[text-shadow:0_0_15px_#fff]">Powerful</span> <br />
+                                <span className=" text-white font-light whitespace-nowrap italic transition-all duration-300 hover:[text-shadow:0_0_15px_#fff]">Field Analytics</span> <br />
                                 Platform For <br />
                                 Crop Insights
                             </h1>
@@ -139,8 +139,8 @@ const HomePage = () => {
                             <div className="space-y-10">
                                 <div className="space-y-6">
                                     <span className="text-ai-primary font-bold text-xs uppercase tracking-[0.2em] flex items-center gap-2">
-                                        <div className="w-8 h-[1px] bg-ai-primary"></div>
-                                        Global Network
+                                        <div className="w-18 h-[1px] bg-ai-primary"></div>
+                                        
                                     </span>
                                     <h2 className="text-5xl md:text-7xl font-medium tracking-tighter text-white leading-[0.9]">
                                         Farmer <br />
@@ -219,7 +219,7 @@ const HomePage = () => {
                                             </div>
                                             <div className="mt-8 flex -space-x-3">
                                                 {[1, 2, 3, 4].map(i => (
-                                                    <div key={i} className="w-8 h-8 rounded-full bg-emerald-800 border-2 border-ai-primary"></div>
+                                                    <div key={i} className={`w-8 h-8 rounded-full bg-emerald-800 border-2 border-ai-primary`}></div>
                                                 ))}
                                             </div>
                                         </div>
@@ -244,7 +244,7 @@ const HomePage = () => {
                             <div className="space-y-4 max-w-2xl">
                                 <span className="text-ai-primary font-bold text-xs uppercase tracking-[0.2em] flex items-center gap-2">
                                     <div className="w-8 h-[1px] bg-ai-primary"></div>
-                                    Strategic Support
+                                    
                                 </span>
                                 <h2 className="text-5xl md:text-7xl font-medium tracking-tighter text-slate-800 dark:text-white leading-none">
                                     Government <br />
@@ -257,9 +257,9 @@ const HomePage = () => {
 
                             <Link
                                 to="/schemes"
-                                className="group flex items-center gap-3 px-8 py-4 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full hover:bg-slate-50 dark:hover:bg-white text-slate-700 dark:text-white dark:hover:text-black transition-all duration-300"
+                                className="group flex items-center gap-3 px-8 py-4 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full hover:bg-slate-50 dark:hover:bg-white text-slate-700 dark:text-white hover:text-ai-primary dark:hover:text-ai-primary transition-all duration-300"
                             >
-                                <span className="text-sm font-bold uppercase tracking-widest relative z-10">View All Protocols</span>
+                                <span className="text-sm font-bold uppercase tracking-widest relative z-10">All Gov Schemes</span>
                                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </Link>
                         </div>
@@ -304,7 +304,8 @@ const HomePage = () => {
                                             ))}
                                         </ul>
                                     </div>
-                                ))}
+                                ))
+                                }
                             </div>
                         </div>
 

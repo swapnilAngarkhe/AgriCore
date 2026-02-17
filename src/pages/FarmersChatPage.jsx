@@ -39,9 +39,35 @@ const FarmersChatPage = () => {
 
         // Simulate AI Response
         setTimeout(() => {
+            let responseText = "Input received. Analyzing parameters...";
+            const lowerInput = input.toLowerCase();
+
+            // Jarvis-like Logic
+            if (lowerInput.includes('hello') || lowerInput.includes('hi')) {
+                responseText = "System Online. Greetings, User. Awaiting your agricultural directives.";
+            }
+            else if (lowerInput.includes('rice') && (lowerInput.includes('brown spot') || lowerInput.includes('brown spots'))) {
+                responseText = "Scanning crop database... Match confirmed: **Cochliobolus miyabeanus** (Brown Spot of Rice).\n\n**Pathogen analysis:** Fungal infection detected.\n**Threat Assessment:** Moderate-High.\n\n**Mitigation Protocols:**\n- **Protocol A:** Deploy Thiram/Captan fungicide treatment (2g/kg).\n- **Protocol B:** Optimize soil nutrient algorithms (increase Potash/Zinc).\n- **Clean-up:** Eliminate infected biomass post-harvest.";
+            }
+            else if (lowerInput.includes('wheat') && (lowerInput.includes('rust') || lowerInput.includes('powder'))) {
+                responseText = "Visual pattern detected: **Puccinia triticina** (Leaf Rust).\n\n**status:** Active infection.\n**Recommendation:**\n- Engage resistant cultivars (e.g., HD 2967).\n- Reduce Nitrogen input stream.\n- Monitor atmospheric humidity levels.";
+            }
+            else if (lowerInput.includes('blast')) {
+                responseText = "**Blast Pathogen** identified. \n\n**Counter-measures:**\n- Execute Tricyclazole treatment sequence (3g/kg).\n- Adjust Nitrogen feed rate: Negative.\n- Maintain H2O depth static.";
+            }
+            else if (lowerInput.includes('healthy')) {
+                responseText = "**Optimal Crop Protocol** accessed:\n- **Seed Quality:** Certified yield > 98%.\n- **Preparation:** Raised-bed nursery configuration.\n- **Input:** Balanced NPK stoichiometry.";
+            }
+            else if (lowerInput.includes('weather')) {
+                responseText = "Meteorological link unstable. General directive: If precipitation probability > 60%, abort irrigation and fertilization cycles.";
+            }
+            else {
+                responseText = "Query input insufficient for analysis. Please specify **Crop Type** and **Observed Anomalies** for pattern recognition.";
+            }
+
             const aiMsg = {
                 id: Date.now() + 1,
-                text: "I'm analyzing your field data. Based on current soil moisture levels and weather forecasts, I recommend pausing irrigation for 24 hours to prevent root rot risks.",
+                text: responseText,
                 sender: 'ai',
                 timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             }
@@ -57,10 +83,10 @@ const FarmersChatPage = () => {
     }
 
     const suggestions = [
-        "Check rice crop health",
-        "Market prices for wheat",
-        "Identify leaf disease",
-        "Weather forecast today"
+        "Analyze Rice Brown Spot patterns",
+        "Wheat Rust mitigation protocols",
+        "Blast Disease prevention sequence",
+        "Optimize Paddy crop health"
     ]
 
     return (
@@ -73,7 +99,7 @@ const FarmersChatPage = () => {
             <header className="absolute top-0 left-0 w-full px-8 py-6 z-20 flex justify-between items-center bg-gradient-to-b from-white via-white/80 to-transparent dark:from-[#050505] dark:via-[#050505]/80">
                 <div className="flex items-center gap-3">
                     <div className="w-2 h-2 rounded-full bg-indigo-600 dark:bg-ai-primary animate-pulse shadow-[0_0_10px_theme(colors.indigo.600)] dark:shadow-[0_0_10px_theme(colors.ai.primary)]"></div>
-                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-indigo-900 dark:text-ai-primary uppercase">AgriCore Intelligence</span>
+                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-indigo-900 dark:text-ai-primary uppercase">A.G.R.I.O.S. Mainframe</span>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5 backdrop-blur-md">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -93,10 +119,10 @@ const FarmersChatPage = () => {
                             </div>
                             <div className="space-y-4 max-w-lg">
                                 <h1 className="text-4xl font-medium text-slate-900 dark:text-white tracking-tight">
-                                    What can I help with?
+                                    Systems Operational.
                                 </h1>
                                 <p className="text-slate-500 dark:text-slate-500 text-lg font-light leading-relaxed">
-                                    I can analyze crop health, predict yields, or answer questions about complex government schemes.
+                                    A.G.R.I.O.S. (Agricultural Global Resource Intelligence Operating System) is ready. Initialize query sequence.
                                 </p>
                             </div>
 

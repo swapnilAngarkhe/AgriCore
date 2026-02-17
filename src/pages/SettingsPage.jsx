@@ -238,56 +238,12 @@ const SettingsPage = () => {
                     Appearance Settings
                 </h3>
                 <p className="text-slate-500 dark:text-slate-400 text-sm">
-                    Customize the look and feel of your dashboard
+                    Customize the look and feel
                 </p>
             </div>
         
             <div className="bg-white dark:bg-black border border-slate-200 dark:border-gray-700 rounded-3xl p-8 shadow-sm">
-                <div className="flex items-center justify-between mb-8 pb-8 border-b border-slate-100 dark:border-slate-700">
-                    <div>
-                        <h4 className="text-lg font-black text-slate-800 dark:text-slate-100 uppercase italic tracking-tight mb-2">
-                            Theme Mode
-                        </h4>
-                        <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">
-                            Choose between light and dark appearance
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <button
-                            onClick={async () => {
-                                setSaving(true)
-                                try {
-                                    await toggleTheme()
-                                    showMessage('success', `Switched to ${isDark ? 'Light' : 'Dark'} Mode`)
-                                } catch (error) {
-                                    showMessage('error', 'Failed to change theme')
-                                } finally {
-                                    setSaving(false)
-                                }
-                            }}
-                            disabled={saving}
-                            className="relative w-14 h-8 bg-slate-200 dark:bg-slate-600 rounded-full transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-ai-primary/50 focus:ring-offset-2 dark:focus:ring-offset-slate-800 disabled:opacity-50"
-                        >
-                            {saving ? (
-                                <Loader2 className="absolute top-1 left-1/2 -translate-x-1/2 w-4 h-4 text-slate-600 animate-spin" />
-                            ) : (
-                                <div className={`absolute top-1 w-6 h-6 bg-white dark:bg-slate-300 rounded-full shadow-md transform transition-transform duration-300 ease-in-out ${
-                                    isDark ? 'translate-x-7' : 'translate-x-1'
-                                }`}>
-                                    {isDark ? (
-                                        <Moon className="w-4 h-4 text-slate-600 dark:text-slate-800 m-1" />
-                                    ) : (
-                                        <Sun className="w-4 h-4 text-amber-500 m-1" />
-                                    )}
-                                </div>
-                            )}
-                        </button>
-                        <span className="text-sm font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">
-                            {isDark ? 'Dark' : 'Light'}
-                        </span>
-                    </div>
-                </div>
-
+            
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div 
                         onClick={async () => {

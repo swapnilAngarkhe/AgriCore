@@ -3,7 +3,7 @@ import { Send, MessageSquare, Clock, Database, Activity, Terminal } from 'lucide
 
 const ChatBot = () => {
     const [messages, setMessages] = useState([
-        { role: 'assistant', content: 'Neural Sync Established. I am your AgriCore AI Assistant. How can I assist you with field diagnostics, resource mapping, or system protocols today?', timestamp: new Date() }
+        { role: 'assistant', content: 'Neural connection confirmed. J.A.R.V.I.S. is online. How can I assist you with field diagnostics today?', timestamp: new Date() }
     ])
     const [input, setInput] = useState('')
     const [isThinking, setIsThinking] = useState(false)
@@ -26,11 +26,17 @@ const ChatBot = () => {
         setIsThinking(true)
 
         setTimeout(() => {
-            let response = "Diagnostic complete. Based on localized field telemetry, I recommend cross-referencing soil nitrogen levels with the current irrigation cycle."
-            if (currentInput.toLowerCase().includes('pest')) {
-                response = "Irregularity detected. Potential pest protocol identified. Please upload a high-resolution image to the Crop Analysis module for definitive identification."
-            } else if (currentInput.toLowerCase().includes('water') || currentInput.toLowerCase().includes('irrigation')) {
-                response = "Optimization suggestion: The PMKSY protocol offers specific infrastructure support for high-efficiency irrigation. Redirecting to Resource Center for details."
+            let response = "Processing query. Additional telemetry required.";
+            const lowerInput = currentInput.toLowerCase();
+
+            if (lowerInput.includes('pest') || lowerInput.includes('insect')) {
+                response = "Bio-threat detected. Analysis suggests potential insect activity (Leaf biter/Sap sucker). Recommended counter-measure: Neem oil solution (5ml/liter).";
+            } else if (lowerInput.includes('water') || lowerInput.includes('irrigation')) {
+                response = "Hydration levels analysis initiated. Directive: Avoid saturation. Wheat crop requires 5-6 critical irrigation cycles.";
+            } else if (lowerInput.includes('yellow') && lowerInput.includes('leaf')) {
+                response = "Spectral analysis: Chlorophyll deficiency detected. Probable cause: Nitrogen or Zinc depletion. Recommendation: Supplement with Urea or Zinc Sulphate.";
+            } else if (lowerInput.includes('brown spot') || lowerInput.includes('rust')) {
+                response = "Fungal pathogen signature matched. Please specify host organism (Rice/Wheat) for precise eradication protocol.";
             }
 
             const botMsg = { role: 'assistant', content: response, timestamp: new Date() }
@@ -49,8 +55,8 @@ const ChatBot = () => {
                             <Terminal className="h-4 w-4 text-ai-primary" />
                         </div>
                         <div>
-                            <h2 className="text-[10px] font-black text-slate-800 dark:text-gray-100 uppercase tracking-[0.15em] leading-none">Neural_Assistant_v2</h2>
-                            <span className="text-[8px] font-bold text-ai-primary uppercase tracking-widest mt-0.5 block">Operational Integrity High</span>
+                            <h2 className="text-[10px] font-black text-slate-800 dark:text-gray-100 uppercase tracking-[0.15em] leading-none">J.A.R.V.I.S. Interface</h2>
+                            <span className="text-[8px] font-bold text-ai-primary uppercase tracking-widest mt-0.5 block">Systems Integral</span>
                         </div>
                     </div>
                 </div>
@@ -61,7 +67,7 @@ const ChatBot = () => {
                         <div key={idx} className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'} animate-fadeIn`}>
                             <div className="flex items-center gap-1 mb-1 px-1">
                                 <span className="text-[8px] font-black text-slate-400 dark:text-gray-500 uppercase tracking-wider">
-                                    {msg.role === 'user' ? 'Authorized_User' : 'AgriCore_Assistant'}
+                                    {msg.role === 'user' ? 'Operator' : 'AI_Core'}
                                 </span>
                             </div>
                             <div className={`max-w-[80%] rounded-2xl p-3 shadow-sm ${msg.role === 'user'
