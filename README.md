@@ -2,7 +2,7 @@
 
 A comprehensive web-based platform empowering farmers through AI-driven support, government scheme information, peer-to-peer knowledge sharing, and disease prediction tools.
 
-## 🚀 Features
+## Features
 
 - **AI Farming Assistant**: Instant answers to farming queries with voice input (Speech-to-Text) and audio responses (Text-to-Speech).
 - **Disease Predictor**: AI-powered image analysis for 5 major crops (Rice, Wheat, Corn, Potato, Tomato) with treatment recommendations.
@@ -21,7 +21,7 @@ A comprehensive web-based platform empowering farmers through AI-driven support,
 - **Voice**: Web Speech API
 - **Icons**: Lucide React
 
-## 📦 Setup Instructions
+## Setup Instructions
 
 1. **Clone the project** and navigate to the directory:
    ```bash
@@ -48,7 +48,7 @@ A comprehensive web-based platform empowering farmers through AI-driven support,
    npm run dev
    ```
 
-## 🏗️ Folder Structure
+## Folder Structure
 
 - `src/components/`: Reusable UI components (Navbar, Sidebar, ChatBot, Analytics, etc.)
 - `src/pages/`: Main page views (HomePage, FarmersChat, etc.)
@@ -56,6 +56,6 @@ A comprehensive web-based platform empowering farmers through AI-driven support,
 - `src/utils/`: Supabase client config and helper functions
 - `src/styles/`: Global CSS and Tailwind custom components
 
-## 📄 License
+## License
 
 This project is built for the Farmer Empowerment Initiative.
